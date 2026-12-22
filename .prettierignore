@@ -1,0 +1,7 @@
+package-lock.json
+dist/
+dev-dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#c8102e" />
+    <meta
+      name="description"
+      content="Write a first draft without editing. Save locally and export as TXT, RTF, DOCX or ODT."
+    />
+    <link rel="icon" href="./icons/typewriter.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Typewriter</title>
+  </head>
+
+  <body>
+    <header>
+      <h1>
+        <img src="./icons/typewriter.svg" alt="" width="37" height="37" />Typewriter
+      </h1>
+      <div class="actions">
+        <button id="new-draft" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          New draft
+        </button>
+        <div class="export-picker">
+          <button
+            id="export"
+            class="primary"
+            type="button"
+            aria-haspopup="menu"
+            aria-controls="export-menu"
+            aria-expanded="false"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+            </svg>
+            Export
+            <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3.5 6 4.5 4.5L12.5 6" />
+            </svg>
+          </button>
+          <div id="export-menu" role="menu" aria-label="Export format" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="paper" aria-label="Writing area">
+        <textarea
+          id="draft"
+          aria-label="Draft"
+          aria-describedby="instructions"
+          placeholder="Start writing…"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          disabled
+        ></textarea>
+      </section>
+      <div class="footnote">
+        <span id="save-status" data-state="opening">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8 12 2.75 2.75L16 9.5" />
+          </svg>
+          <span id="save-label">Opening draft…</span>
+        </span>
+        <span id="instructions">No backspace or undo. Export to edit.</span>
+        <span id="notice" role="alert"></span>
+        <button id="retry" type="button" hidden>Try again</button>
+      </div>
+    </main>
+
+    <dialog id="confirm-new" aria-labelledby="question" aria-describedby="warning">
+      <h2 id="question">Start a new draft?</h2>
+      <p id="warning">
+        This deletes the saved draft. Export a copy first if you want to keep it.
+      </p>
+      <div class="actions">
+        <button type="button" id="cancel" autofocus>Cancel</button>
+        <button type="button" id="clear" class="danger">Clear draft</button>
+      </div>
+    </dialog>
+    <noscript>Enable JavaScript to write and save a draft.</noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

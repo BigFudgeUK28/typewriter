@@ -1,6 +1,14 @@
 # Typewriter
 
-A first-draft writing app for PC and tablet. Every new character goes at the end. When you're ready to revise, export your writing to a text editor or word processor.
+[![Test and deploy](https://github.com/BigFudgeUK28/typewriter/actions/workflows/deploy.yaml/badge.svg)](https://github.com/BigFudgeUK28/typewriter/actions/workflows/deploy.yaml)
+
+A minimalist writing application designed to help writers overcome the
+habit of editing during their first draft.
+
+Write without interruption, work offline and export your finished draft
+as TXT, RTF, DOCX or ODT when you're ready to revise.
+
+[Launch Typewriter](https://bigfudgeuk28.github.io/typewriter/)
 
 ![Typewriter on a desktop with a sample first draft](docs/typewriter.png)
 

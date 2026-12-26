@@ -118,10 +118,10 @@ function start(store: DraftStore): void {
     area.scrollTop = area.scrollHeight;
   }
 
-  attachExportMenu(exportButton, exportMenu, (format) => {
+  attachExportMenu(exportButton, exportMenu, async (format) => {
     try {
       // Export the in-memory draft or recovery copy, never provisional typing.
-      downloadDraft(text, format);
+      await downloadDraft(text, format);
       notice.textContent = warningText;
     } catch (error) {
       let message: string;
@@ -131,8 +131,8 @@ function start(store: DraftStore): void {
       } else {
         message =
           stopped || recovering
-            ? 'Download failed. Select and copy your text before reloading.'
-            : 'Download failed. Check browser downloads and try again.';
+            ? 'Export failed. Select and copy your text before reloading.'
+            : 'Export failed. Check your save location and try again.';
       }
       notice.textContent = [warningText, message].filter(Boolean).join(' ');
     }

@@ -1,5 +1,10 @@
 package-lock.json
 dist/
+dist-desktop/
+release/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/WebView2/
 dev-dist/
 coverage/
 test-results/

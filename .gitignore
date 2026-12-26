@@ -1,5 +1,10 @@
 node_modules/
 dist/
+dist-desktop/
+release/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/WebView2/
 dist-ssr/
 dev-dist/
 .vite/

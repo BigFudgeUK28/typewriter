@@ -3,13 +3,15 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 const offlinePage = 'index.html?offline';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: './',
   preview: {
     headers: { 'Cache-Control': 'no-cache' },
   },
   plugins: [
     VitePWA({
+      // The desktop executable embeds its own assets and updates via its installer.
+      disable: mode === 'desktop',
       // Register the worker without reloading a page while someone is typing.
       injectRegister: 'script-defer',
       manifest: {
@@ -54,4 +56,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));

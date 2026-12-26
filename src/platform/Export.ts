@@ -29,11 +29,21 @@ export function draftFile(text: string, format: ExportFormat): Blob {
   }
 }
 
-export function downloadDraft(text: string, format: ExportFormat): void {
-  const url = URL.createObjectURL(draftFile(text, format));
+export async function downloadDraft(text: string, format: ExportFormat): Promise<void> {
+  const file = draftFile(text, format);
+  const filename = draftFilename(new Date(), format);
+  if (import.meta.env.MODE === 'desktop') {
+    const { invoke } = await import('@tauri-apps/api/core');
+    await invoke('save_draft', await file.arrayBuffer(), {
+      headers: { 'x-draft-name': filename },
+    });
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
   const link = document.createElement('a');
   link.href = url;
-  link.download = draftFilename(new Date(), format);
+  link.download = filename;
   document.body.append(link);
 
   try {

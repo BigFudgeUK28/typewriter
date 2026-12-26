@@ -12,7 +12,13 @@ as TXT, RTF, DOCX or ODT when you're ready to revise.
 
 ![Typewriter on a desktop with a sample first draft](docs/typewriter.png)
 
-## Run locally on Windows
+## Install on Windows
+
+Download the x64 **Setup.exe** from [Typewriter releases](https://github.com/BigFudgeUK28/typewriter/releases). Copy it to the Windows PC and run it. Installation and writing work offline. The installer includes Microsoft WebView2. Start **Typewriter** from the Start menu and use **Export** to choose a file format and save location.
+
+The desktop app stores its draft under your Windows account. Your browser draft stays in the browser. Export work you want to keep before switching versions, clearing data or uninstalling. Opening the desktop app twice brings the existing window to the front.
+
+## Run the web app locally for development
 
 Open the project folder in VS Code. With Node.js and npm installed, run these commands in PowerShell. Skip the first command if the dependencies are already installed.
 
@@ -37,7 +43,7 @@ To use it as a standalone app, open that address in a regular browser window and
 
 ### Where the writing goes
 
-There is one draft per browser profile and origin. Typewriter uses IndexedDB on the device. There are no accounts, analytics, external fonts or uploads. Always return to the same address. Changing the hostname or port opens a separate storage location, including when switching between development and production.
+There is one draft per browser profile and origin. The Windows app uses a separate WebView2 profile. Typewriter uses IndexedDB on the device. There are no accounts, analytics, external fonts or uploads. In the web version, always return to the same address. Changing the hostname or port opens a separate storage location, including when switching between development and production.
 
 **Saved locally** means the latest transaction completed. A crash during a write can lose pending input. Private browsing, clearing site data and browser storage eviction can remove the draft. Keep an exported copy of work you care about.
 
@@ -71,7 +77,7 @@ The check uses HMAC-SHA-256 with a non-extractable browser key stored in Indexed
 | [main.ts](src/main.ts)                                                                  | Restore before enabling input, handle failures and wait for pending writes before clearing.                                          |
 | [vite.config.ts](vite.config.ts)                                                        | Build the manifest and offline cache with relative asset paths.                                                                      |
 
-The writing rules and autosave coordinator are independent of browser storage. A future Windows package can reuse the interface and document encoders while replacing the browser storage and download functions. Browser drafts would need an explicit migration path.
+The Windows package shares the editor, autosave, storage and document encoders. [The Tauri host](src-tauri/src/main.rs) handles single-instance activation and the native Save As dialog. Desktop builds embed the interface without a service worker. See the [Windows build and release guide](docs/windows.md) for packaging and tests.
 
 ## Development and verification
 
